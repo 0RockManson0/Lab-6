@@ -4,17 +4,22 @@ namespace Lab6
 {
     /// <summary>
     /// Кот с именем, умеющий мяукать.
-    /// Счётчика мяуканий внутри нет: подсчёт делает прокси.
+    /// Счётчика мяуканий внутри нет: подсчёт выполняет прокси.
     /// </summary>
     public class Cat : IMeowable
     {
-        /// <summary>Имя кота.</summary>
+        /// <summary>
+        /// Имя кота.
+        /// </summary>
         public string Name { get; }
 
         /// <summary>
         /// Создаёт кота с обязательным именем.
         /// </summary>
         /// <param name="name">Имя кота.</param>
+        /// <exception cref="ArgumentException">
+        /// Имя пустое или состоит из пробелов.
+        /// </exception>
         public Cat(string name)
         {
             if (string.IsNullOrWhiteSpace(name))
@@ -36,10 +41,13 @@ namespace Lab6
         }
 
         /// <summary>
-        /// Мяукает N раз одной строкой:
+        /// Мяукает указанное число раз одной строкой:
         /// «Имя: мяу-мяу-...-мяу!».
         /// </summary>
         /// <param name="times">Число мяуканий, больше нуля.</param>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// Число мяуканий не положительное.
+        /// </exception>
         public void Meow(int times)
         {
             if (times <= 0)
@@ -64,7 +72,7 @@ namespace Lab6
         }
 
         /// <summary>
-        /// Текстовая форма вида «кот: Имя».
+        /// Возвращает текстовую форму вида «кот: Имя».
         /// </summary>
         /// <returns>Строковое представление кота.</returns>
         public override string ToString()

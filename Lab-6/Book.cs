@@ -5,13 +5,19 @@
     /// </summary>
     public class Book
     {
-        /// <summary>Название книги.</summary>
+        /// <summary>
+        /// Название книги.
+        /// </summary>
         public string Title { get; set; }
 
-        /// <summary>Автор книги.</summary>
+        /// <summary>
+        /// Автор книги.
+        /// </summary>
         public string Author { get; set; }
 
-        /// <summary>Год издания.</summary>
+        /// <summary>
+        /// Год издания книги.
+        /// </summary>
         public int Year { get; set; }
 
         /// <summary>
@@ -24,8 +30,8 @@
         /// <summary>
         /// Создаёт книгу с указанными данными.
         /// </summary>
-        /// <param name="title">Название.</param>
-        /// <param name="author">Автор.</param>
+        /// <param name="title">Название книги.</param>
+        /// <param name="author">Автор книги.</param>
         /// <param name="year">Год издания.</param>
         public Book(string title, string author, int year)
         {
@@ -35,9 +41,9 @@
         }
 
         /// <summary>
-        /// Строковое представление книги.
+        /// Возвращает строковое представление книги.
         /// </summary>
-        /// <returns>Название, автор и год.</returns>
+        /// <returns>Название, автор и год издания.</returns>
         public override string ToString()
         {
             return Title + " — " + Author + ", " + Year;

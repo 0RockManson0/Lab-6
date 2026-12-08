@@ -4,8 +4,8 @@ namespace Lab6
 {
     /// <summary>
     /// Структурный шаблон «Декоратор» в обобщённом виде:
-    /// сам вычисляет и кэширует вещественное значение
-    /// любой дроби, реализующей <see cref="IFraction"/>.
+    /// сам вычисляет и кэширует вещественное значение любой
+    /// дроби, реализующей <see cref="IFraction"/>.
     /// При изменении числителя или знаменателя кэш сбрасывается.
     /// </summary>
     /// <typeparam name="T">Тип оборачиваемой дроби.</typeparam>
@@ -29,12 +29,14 @@ namespace Lab6
         /// Оборачивает дробь кэширующей обёрткой.
         /// </summary>
         /// <param name="inner">Оборачиваемая дробь.</param>
+        /// <exception cref="ArgumentNullException">
+        /// Дробь не задана.
+        /// </exception>
         public CachedFraction(T inner)
         {
             if (inner == null)
             {
-                throw new ArgumentNullException(
-                    nameof(inner));
+                throw new ArgumentNullException(nameof(inner));
             }
 
             _inner = inner;
@@ -43,8 +45,8 @@ namespace Lab6
         }
 
         /// <summary>
-        /// Возвращает значение из кэша,
-        /// а при его отсутствии вычисляет и запоминает.
+        /// Возвращает значение из кэша, а при его отсутствии
+        /// вычисляет и запоминает его.
         /// </summary>
         /// <returns>Вещественное значение дроби.</returns>
         public double GetRealValue()
@@ -80,7 +82,7 @@ namespace Lab6
         }
 
         /// <summary>
-        /// Строковое представление обёрнутой дроби.
+        /// Возвращает представление обёрнутой дроби.
         /// </summary>
         /// <returns>Строка вида «числитель/знаменатель».</returns>
         public override string ToString()

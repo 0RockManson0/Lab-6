@@ -3,7 +3,15 @@
 namespace Lab6
 {
     /// <summary>
-    /// Арифметические операции и вызов делегата.
+    /// Бинарная операция над двумя целыми числами.
+    /// </summary>
+    /// <param name="a">Первый операнд.</param>
+    /// <param name="b">Второй операнд.</param>
+    /// <returns>Целочисленный результат операции.</returns>
+    public delegate int MathOperation(int a, int b);
+
+    /// <summary>
+    /// Арифметические операции и вызов переданного делегата.
     /// </summary>
     public static class Calculator
     {
@@ -45,17 +53,21 @@ namespace Lab6
         /// </summary>
         /// <param name="a">Первый операнд.</param>
         /// <param name="b">Второй операнд.</param>
-        /// <param name="op">Делегат с операцией.</param>
+        /// <param name="operation">Делегат с операцией.</param>
         /// <returns>Результат операции.</returns>
+        /// <exception cref="ArgumentNullException">
+        /// Делегат не задан.
+        /// </exception>
         public static int Calculate(
-            int a, int b, MathOperation op)
+            int a, int b, MathOperation operation)
         {
-            if (op == null)
+            if (operation == null)
             {
-                throw new ArgumentNullException(nameof(op));
+                throw new ArgumentNullException(
+                    nameof(operation));
             }
 
-            return op(a, b);
+            return operation(a, b);
         }
     }
 }
