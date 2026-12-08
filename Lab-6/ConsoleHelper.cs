@@ -3,7 +3,7 @@
 namespace Lab6
 {
     /// <summary>
-    /// Проверенный ввод данных с клавиатуры.
+    /// Проверяемый ввод данных с клавиатуры.
     /// </summary>
     internal static class ConsoleHelper
     {
@@ -19,7 +19,7 @@ namespace Lab6
         }
 
         /// <summary>
-        /// Читает целое число.
+        /// Читает целое число, повторяя запрос при ошибке.
         /// </summary>
         /// <param name="message">Текст подсказки.</param>
         /// <returns>Введённое целое число.</returns>
@@ -68,18 +68,21 @@ namespace Lab6
         }
 
         /// <summary>
-        /// Читает целое число, не равное нулю.
+        /// Читает целое число в диапазоне, не равное нулю.
         /// </summary>
         /// <param name="message">Текст подсказки.</param>
-        /// <returns>Ненулевое целое число.</returns>
-        public static int ReadNonZeroInt(string message)
+        /// <param name="min">Нижняя граница включительно.</param>
+        /// <param name="max">Верхняя граница включительно.</param>
+        /// <returns>Ненулевое число из диапазона.</returns>
+        public static int ReadNonZeroInt(
+            string message, int min, int max)
         {
-            int value = ReadInt(message);
+            int value = ReadIntInRange(message, min, max);
             while (value == 0)
             {
                 Console.WriteLine(
                     "Значение не может быть нулём.");
-                value = ReadInt(message);
+                value = ReadIntInRange(message, min, max);
             }
 
             return value;
@@ -107,14 +110,15 @@ namespace Lab6
         }
 
         /// <summary>
-        /// Читает строку или возвращает значение по умолчанию.
+        /// Читает строку либо возвращает значение по умолчанию.
         /// </summary>
         /// <param name="message">Текст подсказки.</param>
         /// <param name="defaultValue">Значение по умолчанию.</param>
         /// <param name="maxLength">Максимальная длина.</param>
-        /// <returns>Введённая строка либо значение по умолчанию.</returns>
+        /// <returns>Введённая строка или значение по умолчанию.</returns>
         public static string ReadStringOrDefault(
-            string message, string defaultValue, int maxLength = 60)
+            string message, string defaultValue,
+            int maxLength = 60)
         {
             string value = ReadLine(message);
             if (value.Length == 0)
@@ -131,28 +135,6 @@ namespace Lab6
             }
 
             return value;
-        }
-
-        /// <summary>
-        /// Задаёт вопрос с ответом «да» или «нет».
-        /// </summary>
-        /// <param name="message">Текст вопроса.</param>
-        /// <returns>true, если ответ положительный.</returns>
-        public static bool ReadYesNo(string message)
-        {
-            string answer = ReadLine(message + " (д/н): ")
-                .ToLowerInvariant();
-            while (answer != "д" && answer != "да" &&
-                answer != "y" && answer != "н" &&
-                answer != "нет" && answer != "n")
-            {
-                Console.WriteLine("Введите 'д' или 'н'.");
-                answer = ReadLine(message + " (д/н): ")
-                    .ToLowerInvariant();
-            }
-
-            return answer == "д" || answer == "да" ||
-                answer == "y";
         }
 
         /// <summary>

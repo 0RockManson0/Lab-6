@@ -5,21 +5,25 @@ namespace Lab6
     /// <summary>
     /// Дробь с целыми числителем и знаменателем.
     /// Знак хранится в числителе, знаменатель всегда положителен.
-    /// Все операции возвращают новую дробь, операнды не меняются.
+    /// Все операции возвращают новую дробь, операнды не изменяются.
     /// </summary>
     public class Fraction : IFraction, ICloneable
     {
         private int _numerator;
         private int _denominator;
 
-        /// <summary>Числитель дроби.</summary>
+        /// <summary>
+        /// Числитель дроби.
+        /// </summary>
         public int Numerator
         {
             get { return _numerator; }
             set { SetNumerator(value); }
         }
 
-        /// <summary>Знаменатель дроби, всегда больше нуля.</summary>
+        /// <summary>
+        /// Знаменатель дроби, всегда больше нуля.
+        /// </summary>
         public int Denominator
         {
             get { return _denominator; }
@@ -38,6 +42,9 @@ namespace Lab6
         /// </summary>
         /// <param name="numerator">Числитель.</param>
         /// <param name="denominator">Знаменатель, не ноль.</param>
+        /// <exception cref="ArgumentException">
+        /// Знаменатель равен нулю.
+        /// </exception>
         public Fraction(int numerator, int denominator)
         {
             _numerator = numerator;
@@ -46,7 +53,7 @@ namespace Lab6
         }
 
         /// <summary>
-        /// Устанавливает числитель.
+        /// Устанавливает числитель дроби.
         /// </summary>
         /// <param name="value">Новый числитель.</param>
         public void SetNumerator(int value)
@@ -58,6 +65,12 @@ namespace Lab6
         /// Устанавливает знаменатель и переносит знак в числитель.
         /// </summary>
         /// <param name="value">Новый знаменатель, не ноль.</param>
+        /// <exception cref="ArgumentException">
+        /// Знаменатель равен нулю.
+        /// </exception>
+        /// <exception cref="OverflowException">
+        /// Числитель после переноса знака выходит за диапазон int.
+        /// </exception>
         public void SetDenominator(int value)
         {
             if (value == 0)
@@ -96,7 +109,7 @@ namespace Lab6
         }
 
         /// <summary>
-        /// Строка вида «числитель/знаменатель».
+        /// Возвращает строку вида «числитель/знаменатель».
         /// </summary>
         /// <returns>Строковое представление дроби.</returns>
         public override string ToString()
@@ -105,8 +118,8 @@ namespace Lab6
         }
 
         /// <summary>
-        /// Сравнивает дроби по состоянию:
-        /// равны при одинаковых числителе и знаменателе.
+        /// Сравнивает дроби по состоянию: равны при одинаковых
+        /// числителе и знаменателе.
         /// </summary>
         /// <param name="obj">Сравниваемый объект.</param>
         /// <returns>true, если состояния совпадают.</returns>
@@ -123,7 +136,7 @@ namespace Lab6
         }
 
         /// <summary>
-        /// Хеш-код, согласованный с Equals.
+        /// Возвращает хеш-код, согласованный с Equals.
         /// </summary>
         /// <returns>Хеш-код состояния дроби.</returns>
         public override int GetHashCode()
@@ -141,7 +154,8 @@ namespace Lab6
         }
 
         /// <summary>
-        /// Сокращает дробь, возвращая новый объект.
+        /// Сокращает дробь и возвращает новый объект.
+        /// Исходная дробь не изменяется.
         /// </summary>
         /// <returns>Сокращённая дробь.</returns>
         public Fraction Reduce()
@@ -160,8 +174,8 @@ namespace Lab6
         /// <summary>
         /// Складывает две дроби.
         /// </summary>
-        /// <param name="left">Первая дробь.</param>
-        /// <param name="right">Вторая дробь.</param>
+        /// <param name="left">Первое слагаемое.</param>
+        /// <param name="right">Второе слагаемое.</param>
         /// <returns>Новая дробь — сумма.</returns>
         public static Fraction operator +(
             Fraction left, Fraction right)
@@ -218,8 +232,11 @@ namespace Lab6
         /// Делит первую дробь на вторую.
         /// </summary>
         /// <param name="left">Делимое.</param>
-        /// <param name="right">Делитель, не равный нулю.</param>
+        /// <param name="right">Делитель.</param>
         /// <returns>Новая дробь — частное.</returns>
+        /// <exception cref="DivideByZeroException">
+        /// Числитель делителя равен нулю.
+        /// </exception>
         public static Fraction operator /(
             Fraction left, Fraction right)
         {
@@ -237,7 +254,9 @@ namespace Lab6
             return Build(numerator, denominator);
         }
 
-        /// <summary>Складывает дробь и целое число.</summary>
+        /// <summary>
+        /// Складывает дробь и целое число.
+        /// </summary>
         /// <param name="left">Дробь.</param>
         /// <param name="right">Целое число.</param>
         /// <returns>Новая дробь — сумма.</returns>
@@ -247,7 +266,9 @@ namespace Lab6
             return left + new Fraction(right, 1);
         }
 
-        /// <summary>Складывает целое число и дробь.</summary>
+        /// <summary>
+        /// Складывает целое число и дробь.
+        /// </summary>
         /// <param name="left">Целое число.</param>
         /// <param name="right">Дробь.</param>
         /// <returns>Новая дробь — сумма.</returns>
@@ -257,7 +278,9 @@ namespace Lab6
             return new Fraction(left, 1) + right;
         }
 
-        /// <summary>Вычитает целое число из дроби.</summary>
+        /// <summary>
+        /// Вычитает целое число из дроби.
+        /// </summary>
         /// <param name="left">Дробь.</param>
         /// <param name="right">Целое число.</param>
         /// <returns>Новая дробь — разность.</returns>
@@ -267,7 +290,9 @@ namespace Lab6
             return left - new Fraction(right, 1);
         }
 
-        /// <summary>Вычитает дробь из целого числа.</summary>
+        /// <summary>
+        /// Вычитает дробь из целого числа.
+        /// </summary>
         /// <param name="left">Целое число.</param>
         /// <param name="right">Дробь.</param>
         /// <returns>Новая дробь — разность.</returns>
@@ -277,7 +302,9 @@ namespace Lab6
             return new Fraction(left, 1) - right;
         }
 
-        /// <summary>Умножает дробь на целое число.</summary>
+        /// <summary>
+        /// Умножает дробь на целое число.
+        /// </summary>
         /// <param name="left">Дробь.</param>
         /// <param name="right">Целое число.</param>
         /// <returns>Новая дробь — произведение.</returns>
@@ -287,7 +314,9 @@ namespace Lab6
             return left * new Fraction(right, 1);
         }
 
-        /// <summary>Умножает целое число на дробь.</summary>
+        /// <summary>
+        /// Умножает целое число на дробь.
+        /// </summary>
         /// <param name="left">Целое число.</param>
         /// <param name="right">Дробь.</param>
         /// <returns>Новая дробь — произведение.</returns>
@@ -297,9 +326,11 @@ namespace Lab6
             return new Fraction(left, 1) * right;
         }
 
-        /// <summary>Делит дробь на целое число.</summary>
+        /// <summary>
+        /// Делит дробь на целое число.
+        /// </summary>
         /// <param name="left">Дробь.</param>
-        /// <param name="right">Целое число, не ноль.</param>
+        /// <param name="right">Целое число.</param>
         /// <returns>Новая дробь — частное.</returns>
         public static Fraction operator /(
             Fraction left, int right)
@@ -307,9 +338,11 @@ namespace Lab6
             return left / new Fraction(right, 1);
         }
 
-        /// <summary>Делит целое число на дробь.</summary>
+        /// <summary>
+        /// Делит целое число на дробь.
+        /// </summary>
         /// <param name="left">Целое число.</param>
-        /// <param name="right">Дробь с ненулевым числителем.</param>
+        /// <param name="right">Дробь.</param>
         /// <returns>Новая дробь — частное.</returns>
         public static Fraction operator /(
             int left, Fraction right)
@@ -352,42 +385,45 @@ namespace Lab6
         }
 
         /// <summary>
-        /// Наибольший общий делитель двух чисел.
+        /// Вычисляет наибольший общий делитель.
         /// </summary>
-        /// <param name="a">Первое число.</param>
-        /// <param name="b">Второе число.</param>
-        /// <returns>Неотрицательный НОД.</returns>
-        private static long Gcd(long a, long b)
+        /// <param name="first">Первое число.</param>
+        /// <param name="second">Второе число.</param>
+        /// <returns>Неотрицательный общий делитель.</returns>
+        private static long Gcd(long first, long second)
         {
-            if (a < 0)
+            if (first < 0)
             {
-                a = -a;
+                first = -first;
             }
 
-            if (b < 0)
+            if (second < 0)
             {
-                b = -b;
+                second = -second;
             }
 
-            while (b != 0)
+            while (second != 0)
             {
-                long rest = a % b;
-                a = b;
-                b = rest;
+                long rest = first % second;
+                first = second;
+                second = rest;
             }
 
-            return a;
+            return first;
         }
 
         /// <summary>
-        /// Проверяет операнды на null.
+        /// Проверяет операнды на отсутствие ссылки.
         /// </summary>
         /// <param name="left">Первый операнд.</param>
         /// <param name="right">Второй операнд.</param>
+        /// <exception cref="ArgumentNullException">
+        /// Один из операндов не задан.
+        /// </exception>
         private static void CheckOperands(
             Fraction left, Fraction right)
         {
-            if (left == null || right == null)
+            if (left is null || right is null)
             {
                 throw new ArgumentNullException(
                     "Операнд не может быть null.");
@@ -395,12 +431,15 @@ namespace Lab6
         }
 
         /// <summary>
-        /// Собирает дробь из длинных значений
-        /// с нормализацией знака и проверкой диапазона.
+        /// Собирает дробь из длинных значений с нормализацией
+        /// знака и проверкой диапазона int.
         /// </summary>
         /// <param name="numerator">Числитель.</param>
         /// <param name="denominator">Знаменатель.</param>
         /// <returns>Новая дробь.</returns>
+        /// <exception cref="OverflowException">
+        /// Результат выходит за диапазон int.
+        /// </exception>
         private static Fraction Build(
             long numerator, long denominator)
         {

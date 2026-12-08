@@ -8,13 +8,18 @@ namespace Lab6
     /// </summary>
     public class Parrot : IMeowable
     {
-        /// <summary>Кличка попугая.</summary>
+        /// <summary>
+        /// Кличка попугая.
+        /// </summary>
         public string Name { get; }
 
         /// <summary>
         /// Создаёт попугая с указанной кличкой.
         /// </summary>
         /// <param name="name">Кличка попугая.</param>
+        /// <exception cref="ArgumentException">
+        /// Кличка пустая или состоит из пробелов.
+        /// </exception>
         public Parrot(string name)
         {
             if (string.IsNullOrWhiteSpace(name))
@@ -32,12 +37,11 @@ namespace Lab6
         /// </summary>
         public void Meow()
         {
-            Console.WriteLine(
-                Name + " (попугай): мяу!");
+            Console.WriteLine(Name + " (попугай): мяу!");
         }
 
         /// <summary>
-        /// Текстовая форма вида «попугай: Кличка».
+        /// Возвращает текстовую форму вида «попугай: Кличка».
         /// </summary>
         /// <returns>Строковое представление попугая.</returns>
         public override string ToString()

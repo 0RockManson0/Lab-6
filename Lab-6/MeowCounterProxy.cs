@@ -3,25 +3,30 @@
 namespace Lab6
 {
     /// <summary>
-    /// Структурный шаблон «Прокси»: реализует тот же
-    /// интерфейс, что и объект, и считает вызовы мяуканья.
-    /// Сам объект при этом не изменяется.
+    /// Структурный шаблон «Прокси»: реализует тот же интерфейс,
+    /// что и обёрнутый объект, и считает вызовы мяуканья.
+    /// Исходный класс при этом не изменяется.
     /// </summary>
     public class MeowCounterProxy : IMeowable
     {
         private readonly IMeowable _target;
         private int _count;
 
-        /// <summary>Число перехваченных мяуканий.</summary>
+        /// <summary>
+        /// Число перехваченных мяуканий.
+        /// </summary>
         public int Count
         {
             get { return _count; }
         }
 
         /// <summary>
-        /// Оборачивает мяукающий объект.
+        /// Оборачивает мяукающий объект счётчиком.
         /// </summary>
-        /// <param name="target">Объект-получатель.</param>
+        /// <param name="target">Объект-получатель вызовов.</param>
+        /// <exception cref="ArgumentNullException">
+        /// Объект не задан.
+        /// </exception>
         public MeowCounterProxy(IMeowable target)
         {
             if (target == null)
@@ -44,7 +49,7 @@ namespace Lab6
         }
 
         /// <summary>
-        /// Представление объекта вместе со счётчиком.
+        /// Возвращает представление объекта со счётчиком.
         /// </summary>
         /// <returns>Строка с числом мяуканий.</returns>
         public override string ToString()
