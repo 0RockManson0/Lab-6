@@ -45,6 +45,9 @@ namespace Lab6
         /// <exception cref="ArgumentException">
         /// Знаменатель равен нулю.
         /// </exception>
+        /// <exception cref="OverflowException">
+        /// Числитель после переноса знака выходит за диапазон int.
+        /// </exception>
         public Fraction(int numerator, int denominator)
         {
             _numerator = numerator;
@@ -141,7 +144,7 @@ namespace Lab6
         /// <returns>Хеш-код состояния дроби.</returns>
         public override int GetHashCode()
         {
-            return (_numerator * 397) ^ _denominator;
+            return HashCode.Combine(_numerator, _denominator);
         }
 
         /// <summary>
@@ -423,10 +426,14 @@ namespace Lab6
         private static void CheckOperands(
             Fraction left, Fraction right)
         {
-            if (left is null || right is null)
+            if (left is null)
             {
-                throw new ArgumentNullException(
-                    "Операнд не может быть null.");
+                throw new ArgumentNullException(nameof(left));
+            }
+
+            if (right is null)
+            {
+                throw new ArgumentNullException(nameof(right));
             }
         }
 

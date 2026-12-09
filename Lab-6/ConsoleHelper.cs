@@ -111,6 +111,8 @@ namespace Lab6
 
         /// <summary>
         /// Читает строку либо возвращает значение по умолчанию.
+        /// Пустой ввод на любой итерации означает выбор
+        /// значения по умолчанию.
         /// </summary>
         /// <param name="message">Текст подсказки.</param>
         /// <param name="defaultValue">Значение по умолчанию.</param>
@@ -120,21 +122,23 @@ namespace Lab6
             string message, string defaultValue,
             int maxLength = 60)
         {
-            string value = ReadLine(message);
-            if (value.Length == 0)
+            while (true)
             {
-                return defaultValue;
-            }
+                string value = ReadLine(message);
+                if (value.Length == 0)
+                {
+                    return defaultValue;
+                }
 
-            while (value.Length > maxLength)
-            {
+                if (value.Length <= maxLength)
+                {
+                    return value;
+                }
+
                 Console.WriteLine(
                     "Максимальная длина — " +
                     maxLength + " символов.");
-                value = ReadLine(message);
             }
-
-            return value;
         }
 
         /// <summary>

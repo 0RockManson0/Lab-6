@@ -34,8 +34,7 @@ namespace Lab6
         /// </summary>
         private static void PrintHeader()
         {
-            Console.WriteLine(
-                "Лабораторная работа №6");
+            Console.WriteLine("Лабораторная работа №6");
             Console.WriteLine(
                 "Делегаты, интерфейсы и шаблоны ООП");
         }
@@ -90,6 +89,7 @@ namespace Lab6
                 {
                     Console.WriteLine(
                         "\nОШИБКА: " + exception.Message);
+                    choice = -1;
                 }
 
                 if (running && choice != 0)
@@ -143,6 +143,8 @@ namespace Lab6
 
         /// <summary>
         /// Читает дробь с проверкой знаменателя.
+        /// Знаменатель ограничен диапазоном ±100, чтобы цепочка
+        /// операций гарантированно не переполнила тип int.
         /// </summary>
         /// <param name="title">Название дроби.</param>
         /// <returns>Созданная дробь.</returns>
@@ -153,8 +155,8 @@ namespace Lab6
             int numerator = ConsoleHelper.ReadIntInRange(
                 "Числитель (-1000..1000): ", -1000, 1000);
             int denominator = ConsoleHelper.ReadNonZeroInt(
-                "Знаменатель (-1000..1000, не 0): ",
-                -1000, 1000);
+                "Знаменатель (-100..100, не 0; " +
+                "можно отрицательный): ", -100, 100);
             return new Fraction(numerator, denominator);
         }
 
@@ -349,10 +351,12 @@ namespace Lab6
         /// </summary>
         private static void TestMeowInterface()
         {
-            string catName = ConsoleHelper.ReadString(
-                "\nИмя второго кота: ", 30);
-            string parrotName = ConsoleHelper.ReadString(
-                "Кличка попугая: ", 30);
+            string catName = ConsoleHelper.ReadStringOrDefault(
+                "\nИмя второго кота (Enter — Мурка): ",
+                "Мурка", 30);
+            string parrotName = ConsoleHelper.ReadStringOrDefault(
+                "Кличка попугая (Enter — Кеша): ",
+                "Кеша", 30);
             int times = ConsoleHelper.ReadIntInRange(
                 "Сколько раз мяукать каждому (1-5): ", 1, 5);
             IMeowable[] group =
@@ -463,7 +467,7 @@ namespace Lab6
             if (second.Numerator != 0)
             {
                 Console.WriteLine(
-                    first + " / " + second + " = " +
+                    first + " / (" + second + ") = " +
                     (first / second));
             }
             else
@@ -490,7 +494,7 @@ namespace Lab6
             if (first.Numerator != 0)
             {
                 Console.WriteLine(
-                    number + " / " + first + " = " +
+                    number + " / (" + first + ") = " +
                     (number / first));
             }
             else
@@ -502,6 +506,8 @@ namespace Lab6
 
         /// <summary>
         /// Вычисляет выражение (f1 + f2) / f3 - 5.
+        /// Промежуточные результаты сокращаются, чтобы
+        /// не переполнить разрядную сетку int.
         /// </summary>
         /// <param name="first">Первая дробь.</param>
         /// <param name="second">Вторая дробь.</param>
@@ -521,8 +527,8 @@ namespace Lab6
             Fraction quotient = (sum / third).Reduce();
             Fraction result = quotient - 5;
             Console.WriteLine(
-                "(" + first + " + " + second + ") / " +
-                third + " - 5 = " + result);
+                "(" + first + " + " + second + ") / (" +
+                third + ") - 5 = " + result);
             Console.WriteLine(
                 "После сокращения: " + result.Reduce());
         }
